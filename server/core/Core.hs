@@ -1,11 +1,29 @@
-module Core where
+module Core(runApp) where
+
+import           Config
+
+import           Control.Lens
+import           Control.Monad.IO.Class
 
 import           Core.App
+import           Core.Class
 import           Core.Deps
 import           Core.Env
 
-import           Data.Default
+import           Network.Wai.Handler.Warp
 
+runApp :: Config -> IO ()
+runApp conf = runAppIO env serveApp
+  where
+    env = mkEnv $ AppDeps conf
 
-runApp :: AppDeps -> App a -> IO a
-runApp deps = runAppIO (def deps :: AppEnv)
+serveApp :: (HasApp m, MonadIO m) => m ()
+serveApp = do
+  sts <- setApp
+  app <- getApplication
+  liftIO $ runSettings sts app
+
+setApp :: HasConfig m => m Settings
+setApp = do
+  conf <- getConfig
+  pure $ setPort (conf ^. common . port) defaultSettings

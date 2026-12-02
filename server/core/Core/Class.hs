@@ -1,5 +1,14 @@
+{-# LANGUAGE ConstraintKinds #-}
 module Core.Class where
+
 import           Config
 
-class HasConfig env where
-  getConf :: env -> Config
+import           Network.Wai
+
+type HasApp m = (HasConfig m, HasApplication m)
+
+class Monad m => HasConfig m where
+  getConfig :: m Config
+
+class (Monad m, HasConfig m) => HasApplication m where
+  getApplication :: m Application

@@ -1,7 +1,7 @@
 module Config
   ( Config
   , common
-  , temp
+  , port
   , loadConf
   ) where
 

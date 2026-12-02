@@ -22,13 +22,15 @@ library core
                         Core.App,
                         Core.Class,
                         Core.Deps,
-                        Core.Env
+                        Core.Env,
     -- other-extensions:
     build-depends:    
                 base ^>=4.18.3.0,
                 conf,
                 mtl,
-                data-default
+                wai,
+                warp,
+                lens,
     hs-source-dirs:   core
     default-language: Haskell2010
 
