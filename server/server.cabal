@@ -41,6 +41,10 @@ library http
     import:           warnings
     exposed-modules:  Http
     other-modules:
+                    Api,
+                    Class,
+                    Handler,
+                    Server,
     -- other-extensions:
     build-depends:    
                 base ^>=4.18.3.0,

@@ -1,6 +1,6 @@
-{-# LANGUAGE DerivingStrategies #-}
+{-# LANGUAGE DerivingStrategies         #-}
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
-{-# LANGUAGE FlexibleInstances #-}
+{-# LANGUAGE FlexibleInstances          #-}
 module App.Core where
 
 import           Config
@@ -19,7 +19,9 @@ instance HasConfig (App AppEnv) where
   getConfig = asks config
 
 instance HasHttp (App AppEnv) where
-  getApplication = buildApplication <$> getConfig
+  getApplication = do
+    env <- getConfig
+    pure $ buildApplication $ runAppIO env
 
 runAppIO :: env -> App env a -> IO a
 runAppIO env action = runReaderT (unApp action) env

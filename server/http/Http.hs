@@ -1,22 +1,17 @@
-{-# LANGUAGE DataKinds #-}
-{-# LANGUAGE TypeOperators #-}
+{-# LANGUAGE DataKinds        #-}
+{-# LANGUAGE TypeApplications #-}
+{-# LANGUAGE RankNTypes       #-}
 module Http (HasHttp (..), buildApplication) where
 
-import           Config         (Config)
+import           Api
 
-import           Data.Proxy     (Proxy (..))
+import           Class
 
-import           Network.Wai    (Application)
+import           Data.Proxy
 
-import           Servant.API    (GetNoContent, NoContent (..), (:>))
-import           Servant.Server (serve)
+import           Servant.Server
 
+import           Server
 
-class Monad m => HasHttp m where
-  getApplication :: m Application
-
-
-type HealthAPI = "health" :> GetNoContent
-
-buildApplication :: Config -> Application
-buildApplication _ = serve (Proxy :: Proxy HealthAPI) (pure NoContent)
+buildApplication :: Applicative m => (forall a. m a -> IO a) -> Application
+buildApplication run = serve (Proxy @Api) (server run)
