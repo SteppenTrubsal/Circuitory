@@ -1,8 +1,8 @@
 module Server where
 
-import           Config
+import           App
 
-import           Core
+import           Config
 
 launch :: IO ()
 launch = loadConf >>= runApp
