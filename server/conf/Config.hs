@@ -16,8 +16,8 @@ import qualified Data.Yaml     as Y
 import           System.Exit   (die)
 
 
-class Monad m => HasConfig m where
-  getConfig :: m Config
+class HasConfig env where
+  getConfig :: env -> Config
 
 
 confPath :: FilePath

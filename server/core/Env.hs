@@ -1,7 +1,8 @@
-module Env(AppDeps(..), AppEnv(..), mkEnv) where
-import           Env.Core
-import           Env.Deps
+module Env (AppDeps (..), AppEnv, HasApp (..), mkEnv) where
+
+import           App.Class (HasApp (..))
+import           Env.Core  (AppEnv (..))
+import           Env.Deps  (AppDeps (..))
 
 mkEnv :: AppDeps -> AppEnv
-mkEnv deps
-  = AppEnv (conf deps)
+mkEnv = AppEnv

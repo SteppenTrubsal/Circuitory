@@ -1,11 +1,12 @@
 module App where
-import           App.Class
+
 import           App.Core
 import           App.Utility
 
 import           Config
 
 import           Control.Monad.IO.Class
+import           Control.Monad.Reader     (asks)
 
 import           Env
 
@@ -18,8 +19,8 @@ runApp cfg = runAppIO env runCore
   where
     env = mkEnv (AppDeps cfg)
 
-runCore :: (HasApp m, MonadIO m) => m ()
+runCore :: HasApp env => App env ()
 runCore = do
-  application <- getApplication
+  application <- asks (getApplication . getApp)
   setts       <- setApp
   liftIO $ runSettings setts application

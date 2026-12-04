@@ -1,21 +1,8 @@
-{-# LANGUAGE RankNTypes #-}
-module Server where
+module Server (rootServer) where
+
 import           Api
-
-import           Control.Monad.IO.Class
-
-import           Data.Data
-
 import           Handler
-
-import           Servant.Server
-
-server :: Applicative m => (forall a. m a -> IO a) -> Server Api
-server run =
-  hoistServer
-    (Proxy :: Proxy Api)
-    (liftIO . run)
-    rootServer
+import           Servant.Server (ServerT)
 
 rootServer :: Applicative m => ServerT Api m
 rootServer =

@@ -3,10 +3,11 @@ module App.Utility where
 import           Config
 
 import           Control.Lens
+import           Control.Monad.Reader     (MonadReader, asks)
 
 import           Network.Wai.Handler.Warp
 
-setApp :: HasConfig m => m Settings
+setApp :: (MonadReader env m, HasConfig env) => m Settings
 setApp = do
-  conf <- getConfig
+  conf <- asks getConfig
   pure $ setPort (conf ^. common . port) defaultSettings

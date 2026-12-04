@@ -1,8 +1,12 @@
-{-# LANGUAGE ConstraintKinds #-}
-module App.Class where
+module App.Class (HasApp (..)) where
+
 import           Config
 
-import           Http
+import           Env.Core (AppEnv)
 
 
-type HasApp m = (HasConfig m, HasHttp m)
+class HasConfig env => HasApp env where
+  getApp :: env -> AppEnv
+
+instance HasApp AppEnv where
+  getApp = id
