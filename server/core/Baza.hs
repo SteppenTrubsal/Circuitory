@@ -1,10 +1,16 @@
-module Baza(BasicApp, mkBasic) where
+module Baza (BasicApp, mkBasic, runBasic) where
 
-import           Baza.Env
-import           Baza.Monad
+import           Baza.Class           (getConf)
+import           Baza.Env             (mkBasic)
+import           Baza.Monad           (BasicApp)
+
+import           Control.Monad.Reader (asks, liftIO)
+
+import           Http                 (getApplication, runHttp)
 
 runBasic :: BasicApp ()
 runBasic = do
-  cfg <- getConf
+  cfg <- asks getConf
   app <- getApplication
+  liftIO $ runHttp cfg app
 

@@ -12,7 +12,7 @@ extra-doc-files:    CHANGELOG.md
 -- extra-source-files:
 
 common warnings
-    ghc-options:      -Wall
+    ghc-options:      -O3 -Wall -threaded
     default-language: Haskell2010
 
 library core
@@ -39,9 +39,8 @@ library core
     build-depends:    
                 base ^>=4.18.3.0,
                 conf,
-                mtl,
-                lens,
-                wai
+                http,
+                mtl
     hs-source-dirs:   core
 
 library http
@@ -56,6 +55,7 @@ library http
     build-depends:    
                 base ^>=4.18.3.0,
                 conf,
+                lens,
                 wai,
                 warp,
                 servant,

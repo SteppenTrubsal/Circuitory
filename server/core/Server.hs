@@ -6,7 +6,7 @@ import           Config
 import           Core
 
 launch :: IO ()
-launch = putStrLn "gg" >> loadConf >>= runApp
+launch = loadConf >>= runApp
 
 runApp :: Config -> IO ()
 runApp cfg = runAppIO basic runBasic

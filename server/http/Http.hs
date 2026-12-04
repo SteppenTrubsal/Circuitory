@@ -1,7 +1,7 @@
 {-# LANGUAGE DataKinds        #-}
 {-# LANGUAGE TypeApplications #-}
 {-# LANGUAGE RankNTypes       #-}
-module Http (HasHttp (..), buildApplication) where
+module Http (HasHttp (..), buildApplication, runHttp) where
 
 import           Api
 
@@ -9,9 +9,11 @@ import           Class
 
 import           Config
 
+import           Control.Lens             ((^.))
+
 import           Data.Proxy
 
-import           Network.Wai.Handler.Warp
+import qualified Network.Wai.Handler.Warp as Warp
 
 import           Servant.Server
 
@@ -20,7 +22,7 @@ import           Server
 buildApplication :: Applicative m => (forall a. m a -> IO a) -> Application
 buildApplication run = serve (Proxy @Api) (server run)
 
-warpSettings :: Config -> Settings
+warpSettings :: Config -> Warp.Settings
 warpSettings cfg =
   Warp.setPort (cfg ^. common . port) Warp.defaultSettings
 
