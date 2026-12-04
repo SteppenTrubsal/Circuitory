@@ -3,7 +3,6 @@ module Config
   , common
   , port
   , loadConf
-  , HasConfig(..)
   ) where
 
 import           Config.Common
@@ -14,10 +13,6 @@ import           Data.Aeson.TH
 import qualified Data.Yaml     as Y
 
 import           System.Exit   (die)
-
-
-class Monad m => HasConfig m where
-  getConfig :: m Config
 
 
 confPath :: FilePath

@@ -12,30 +12,37 @@ extra-doc-files:    CHANGELOG.md
 -- extra-source-files:
 
 common warnings
-    ghc-options: -Wall
+    ghc-options:      -Wall
+    default-language: Haskell2010
 
 library core
     import:           warnings
     exposed-modules:  Server
     other-modules:
-                      App,
-                        App.Class,
-                        App.Core,
-                        App.Utility,
-                      Env,
-                        Env.Core,
-                        Env.Deps,
+        Core,
+            Core.App,
+                Core.App.App,
+                Core.App.Runner,
+            Core.Deps,
+                Core.Deps.Deps,
+
+        Baza,
+            Baza.Class,
+            Baza.Monad,
+            Baza.Env,
+
+        Nested,
+            Nested.Nikto,
+                Nested.Nikto.Env,
+                Nested.Nikto.Monad,
     -- other-extensions:
     build-depends:    
                 base ^>=4.18.3.0,
                 conf,
-                http,
                 mtl,
-                wai,
-                warp,
                 lens,
+                wai
     hs-source-dirs:   core
-    default-language: Haskell2010
 
 library http
     import:           warnings
@@ -50,10 +57,10 @@ library http
                 base ^>=4.18.3.0,
                 conf,
                 wai,
+                warp,
                 servant,
                 servant-server,
     hs-source-dirs:   http
-    default-language: Haskell2010
 
 library conf
     import:             warnings
@@ -66,7 +73,6 @@ library conf
                 lens,
                 yaml
     hs-source-dirs:     conf
-    default-language:   Haskell2010
     default-extensions: TemplateHaskell, 
                         OverloadedStrings
 
@@ -78,18 +84,12 @@ executable server
     build-depends:
         base ^>=4.18.3.0,
         core,
-        conf,
-        warp,
-        lens,
     hs-source-dirs:   app
-    default-language: Haskell2010
     build-depends:
                 base ^>=4.18.3.0,
-                lens
 
 test-suite server-test
     import:           warnings
-    default-language: Haskell2010
     -- other-modules:
     -- other-extensions:
     type:             exitcode-stdio-1.0

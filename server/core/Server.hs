@@ -1,8 +1,14 @@
 module Server where
-
-import           App
+import           Baza
 
 import           Config
 
+import           Core
+
 launch :: IO ()
-launch = loadConf >>= runApp
+launch = putStrLn "gg" >> loadConf >>= runApp
+
+runApp :: Config -> IO ()
+runApp cfg = runAppIO basic runBasic
+  where
+    basic = mkBasic $ AppDeps cfg
