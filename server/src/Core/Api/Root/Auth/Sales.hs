@@ -11,6 +11,6 @@ import           GHC.Generics
 import           Servant.API
 
 data SalesApi mode = SalesApi
-  { order :: mode :- "order" :> NamedRoutes SalesOrderApi
+  { sOrder :: mode :- "order" :> NamedRoutes SalesOrderApi
   }
   deriving stock (Generic)

@@ -1,9 +1,13 @@
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DeriveGeneric      #-}
+{-# LANGUAGE TypeOperators      #-}
 module Core.Api.Root.Auth.Leader.Order where
 
 import           GHC.Generics
 
-data LeadOrderApi mode
-  = LeadOrderApi
+import           Servant.API
+
+data LeadOrderApi mode = LeadOrderApi
+  { pending :: mode :- EmptyAPI
+  }
   deriving stock (Generic)

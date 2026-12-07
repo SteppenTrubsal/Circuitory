@@ -2,5 +2,7 @@ module Server(launch) where
 
 import           Config
 
+import           Core
+
 launch :: IO ()
-launch = loadConf >> putStrLn "gg"
+launch = loadConf >>= run
