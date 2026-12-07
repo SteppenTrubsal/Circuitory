@@ -18,6 +18,25 @@ executable server
             Config.Common,
             Config.Database,
             Config.Cookies,
+        
+        Core,
+            Core.Api,
+                Core.Api.Root,
+                    Core.Api.Root.Auth,
+                        Core.Api.Root.Auth.Admin,
+                        Core.Api.Root.Auth.Assembler,
+                            Core.Api.Root.Auth.Assembler.Assignment,
+                        Core.Api.Root.Auth.Leader,
+                            Core.Api.Root.Auth.Leader.Order,
+                        Core.Api.Root.Auth.Order,
+                        Core.Api.Root.Auth.Sales,
+                            Core.Api.Root.Auth.Sales.Order,
+                        Core.Api.Root.Auth.Session,
+            Core.Combinator,
+            Core.Deps,
+            Core.Handler,
+        
+        Monad,
 
         Server,
 
@@ -28,7 +47,9 @@ executable server
         wai,
         warp,
         yaml,
-        aeson
+        aeson,
+        servant,
+        servant-server,
     hs-source-dirs:     src
     ghc-options:        -O3 -Wall -threaded
     default-language:   Haskell2010
