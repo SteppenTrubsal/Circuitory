@@ -47,7 +47,11 @@ initDbPool cfg =
 
 createConnString :: DbConf -> ByteString
 createConnString cfg = encodeUtf8 . pack . unwords $
-  [ field "host" (cfg ^. dbHost)
+  [ field "host"     (cfg ^. dbHost)
+  , field "port"     (show $ cfg ^. dbPort)
+  , field "dbname"   (cfg ^. dbName)
+  , field "user"     (cfg ^. dbUser)
+  , field "password" (cfg ^. dbPassword)
   ]
   where
     field key val = key <> "='" <> concatMap escape val <> "'"
