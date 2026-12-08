@@ -1,9 +1,9 @@
 module Db.Interface.Type.Abstract
-  ( Entry
+  ( Entity
   , Filter
   , Source
   ) where
 
-import           Db.Interface.Type.Abstract.Entry
+import           Db.Interface.Type.Abstract.Entity
 import           Db.Interface.Type.Abstract.Filter
 import           Db.Interface.Type.Abstract.Source

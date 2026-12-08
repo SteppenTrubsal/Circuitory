@@ -68,13 +68,30 @@ executable server
                 Db.Interface.Error,
                 Db.Interface.Type,
                     Db.Interface.Type.Abstract,
-                        Db.Interface.Type.Abstract.Entry,
+                        Db.Interface.Type.Abstract.Entity,
                         Db.Interface.Type.Abstract.Filter,
                         Db.Interface.Type.Abstract.Source,
                     Db.Interface.Type.Action,
                     Db.Interface.Type.Pool,
             Db.Types,
-        
+                Db.Types.Clients,
+                    Db.Types.Clients.Query,
+                    Db.Types.Clients.Scheme,
+                    Db.Types.Clients.Type,
+                Db.Types.Common,
+                Db.Types.Employees,
+                    Db.Types.Employees.Query,
+                    Db.Types.Employees.Scheme,
+                    Db.Types.Employees.Type,
+                Db.Types.EmployeesRoles,
+                    Db.Types.EmployeesRoles.Query,
+                    Db.Types.EmployeesRoles.Scheme,
+                    Db.Types.EmployeesRoles.Type,
+                Db.Types.Roles,
+                    Db.Types.Roles.Query,
+                    Db.Types.Roles.Scheme,
+                    Db.Types.Roles.Type,
+            Db.Utility,
         Monad,
 
         Server,
@@ -92,7 +109,8 @@ executable server
         squeal-postgresql,
         text,
         generics-sop,
-        bytestring
+        bytestring,
+        exceptions
     hs-source-dirs:     src
     ghc-options:        -O3 -Wall -threaded
     default-language:   Haskell2010

@@ -1,6 +1,6 @@
 module Db.Interface.Type
-  ( Entry, Filter, Source
-  , DbAct
+  ( Entity, Filter, Source
+  , DbAct (..)
   , DbPool
   ) where
 
