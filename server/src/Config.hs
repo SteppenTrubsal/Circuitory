@@ -2,19 +2,23 @@
 module Config where
 
 import           Config.Common
+import           Config.Database
+import           Config.Pool
 
 import           Control.Lens
 
 import           Data.Aeson.TH
-import qualified Data.Yaml     as Y
+import qualified Data.Yaml       as Y
 
-import           System.Exit   (die)
+import           System.Exit     (die)
 
 confPath :: FilePath
 confPath = "server.yaml"
 
 data Config = Config
-  { _common :: CommonConf
+  { _common   :: CommonConf
+  , _database :: DbConf
+  , _dbPool   :: PoolConf
   }
 makeLenses ''Config
 $(deriveJSON defaultOptions {fieldLabelModifier = drop 1} ''Config)

@@ -3,6 +3,7 @@ module Core where
 import           Config
 import           Config.Common
 
+import           Control.Exception
 import           Control.Lens
 
 import           Core.App
@@ -11,12 +12,18 @@ import           Core.Deps
 
 import           Monad
 
+import           Squeal.PostgreSQL (destroyConnectionPool)
+
 run :: Config -> IO ()
-run cfg = do
-  let
+run cfg =
+  wrap deps $ \env -> do
+
+    putStrLn $ "Running app on: " <> show (env ^. conf . common . port)
+
+    runAppIO env runServer
+
+  where
     deps = AppDeps cfg
-    env  = mkEnv deps
 
-  _ <- putStrLn $ "Running app on: " <> show (env ^. conf . common . port)
-
-  runAppIO env runServer
+wrap :: AppDeps -> (AppEnv -> IO ()) -> IO ()
+wrap deps = bracket (initEnv deps) (destroyConnectionPool . view pool)

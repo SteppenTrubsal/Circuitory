@@ -1,2 +1,14 @@
 common:
   port: 8080
+
+database:
+  host:     "127.0.0.1"
+  port:     5432
+  name:     circuitory_dev
+  user:     circuitory_app
+  password: circuitory
+
+dbPool:
+  subPools: 1
+  keepOn:   60
+  conns:    8
