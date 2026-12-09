@@ -46,6 +46,10 @@ executable server
                     Core.App.Root.Auth.Sales,
                         Core.App.Root.Auth.Sales.Order,
                     Core.App.Root.Auth.Session,
+            Core.Auth,
+                Core.Auth.Session,
+                Core.Auth.Type,
+                Core.Auth.Utilities,
             Core.Combinator,
             Core.Deps,
             Core.Serve,
@@ -110,7 +114,8 @@ executable server
         text,
         generics-sop,
         bytestring,
-        exceptions
+        exceptions,
+        stm
     hs-source-dirs:     src
     ghc-options:        -O3 -Wall -threaded
     default-language:   Haskell2010
