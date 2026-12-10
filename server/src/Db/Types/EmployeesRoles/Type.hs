@@ -13,8 +13,7 @@ import qualified Generics.SOP            as SOP
 
 
 data EmployeeRole = EmployeeRole
-  { id          :: Id EmployeeRole
-  , employee_id :: Id Employee
+  { employee_id :: Id Employee
   , role_id     :: Id Role
   }
   deriving stock (Eq, Show, Generic)

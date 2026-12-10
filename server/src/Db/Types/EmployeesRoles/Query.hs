@@ -23,8 +23,8 @@ rolesForEmployee employee = rows statement (Only employee)
         & innerJoin (table (#electronics ! #roles `as` #r)) (#r ! #id .== #er ! #role_id)
 
 assignRole :: Id Employee -> Id Role -> DbAct EmployeeRole
-assignRole employee role = insertRow #employee_roles
-  (Values_ (Default `as` #id :* Set (param @1) `as` #employee_id :* Set (param @2) `as` #role_id))
+assignRole employee role = insertRecord #employee_roles
+  (Values_ (Set (param @1) `as` #employee_id :* Set (param @2) `as` #role_id))
   (employee, role)
 
 revokeRole :: Id Employee -> Id Role -> DbAct Bool

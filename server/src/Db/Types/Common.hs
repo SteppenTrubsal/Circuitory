@@ -23,3 +23,4 @@ type Required ty = 'NoDef :=> 'NotNull ty
 type Nullable ty = 'NoDef :=> 'Null ty
 type Defaulted ty = 'Def :=> 'NotNull ty
 type Ref column target = 'ForeignKey '[column] "electronics" target '["id"]
+type Refs columns target targets = 'ForeignKey columns "electronics" target targets

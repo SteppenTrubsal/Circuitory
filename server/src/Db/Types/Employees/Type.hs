@@ -18,8 +18,6 @@ data Employee = Employee
   , phone     :: Maybe Text
   , position  :: Text
   , active    :: Bool
-  , login     :: Text
-  , password  :: Text
   }
   deriving stock (Eq, Show, Generic)
   deriving anyclass (SOP.Generic, SOP.HasDatatypeInfo)

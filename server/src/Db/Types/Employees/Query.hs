@@ -17,8 +17,6 @@ data EmployeeDetails = EmployeeDetails
   { full_name :: Text
   , phone     :: Maybe Text
   , position  :: Text
-  , login     :: Text
-  , password  :: Text
   }
   deriving stock (Eq, Show)
 
@@ -34,20 +32,16 @@ createEmployee details = insertRow #employees
     :* Set (param @1) `as` #full_name
     :* Set (param @2) `as` #phone
     :* Set (param @3) `as` #position
-    :* Default `as` #active
-    :* Set (param @4) `as` #login
-    :* Set (param @5) `as` #password))
-  (full_name details, phone details, position details, login details, password details)
+    :* Default `as` #active))
+  (full_name details, phone details, position details)
 
 updateEmployee :: Id Employee -> EmployeeDetails -> DbAct Employee
 updateEmployee key details = updateRow #employees
   (Set (param @2) `as` #full_name
     :* Set (param @3) `as` #phone
-    :* Set (param @4) `as` #position
-    :* Set (param @5) `as` #login
-    :* Set (param @6) `as` #password)
+    :* Set (param @4) `as` #position)
   (#id .== param @1)
-  (key, full_name details, phone details, position details, login details, password details)
+  (key, full_name details, phone details, position details)
 
 setEmployeeActive :: Id Employee -> Bool -> DbAct Employee
 setEmployeeActive employee active = updateRow #employees

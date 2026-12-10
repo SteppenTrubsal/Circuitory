@@ -1,5 +1,5 @@
 module Db.Interface.Type
-  ( Entity, Filter, Source
+  ( Entity, Filter, Source, Record
   , DbAct (..)
   , DbPool
   ) where

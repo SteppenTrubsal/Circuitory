@@ -74,6 +74,7 @@ executable server
                     Db.Interface.Type.Abstract,
                         Db.Interface.Type.Abstract.Entity,
                         Db.Interface.Type.Abstract.Filter,
+                        Db.Interface.Type.Abstract.Record,
                         Db.Interface.Type.Abstract.Source,
                     Db.Interface.Type.Action,
                     Db.Interface.Type.Pool,
@@ -95,6 +96,10 @@ executable server
                     Db.Types.Roles.Query,
                     Db.Types.Roles.Scheme,
                     Db.Types.Roles.Type,
+                Db.Types.UserAccounts,
+                    Db.Types.UserAccounts.Query,
+                    Db.Types.UserAccounts.Scheme,
+                    Db.Types.UserAccounts.Type,
             Db.Utility,
         Monad,
 

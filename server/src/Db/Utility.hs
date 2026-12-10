@@ -49,3 +49,19 @@ updateRow
   -> input -> DbAct row
 updateRow name changes condition input = require (Text.pack (symbolVal name)) $
   optionalRow (manipulation $ update (relation name) changes NoUsing condition (Returning Star)) input
+
+insertRecord
+  :: (Record name tbl row fields, GenericParams DB params input xs,
+      SOP.SListI (TableToColumns tbl))
+  => Alias name -> QueryClause '[] DB params (TableToColumns tbl) -> input -> DbAct row
+insertRecord name newValues input = require (Text.pack (symbolVal name)) $
+  optionalRow (manipulation $ insertInto (relation name) newValues OnConflictDoRaise (Returning Star)) input
+
+updateRecord
+  :: (Record name tbl row fields, GenericParams DB params input xs, Updatable tbl updates)
+  => Alias name
+  -> NP (Aliased (Optional (Expression 'Ungrouped '[] '[] DB params (Source name tbl)))) updates
+  -> Condition 'Ungrouped '[] '[] DB params (Source name tbl)
+  -> input -> DbAct row
+updateRecord name changes condition input = require (Text.pack (symbolVal name)) $
+  optionalRow (manipulation $ update (relation name) changes NoUsing condition (Returning Star)) input

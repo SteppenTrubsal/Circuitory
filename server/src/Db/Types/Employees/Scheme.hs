@@ -15,7 +15,5 @@ type EmployeeTable = 'Table
      , "phone"     ::: Nullable 'PGtext
      , "position"  ::: Required 'PGtext
      , "active"    ::: Defaulted 'PGbool
-     , "login"     ::: Required 'PGtext
-     , "password"  ::: Required 'PGtext
      ]
   )
