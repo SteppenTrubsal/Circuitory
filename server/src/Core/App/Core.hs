@@ -6,15 +6,16 @@ import           Config.Database
 import           Config.Pool
 
 import           Control.Lens
+import           Control.Monad.Reader
 
-import           Core.Auth
+import           Core.Auth.Type.Session
 import           Core.Deps
 
 import           Data.ByteString                (ByteString)
 import           Data.Text                      (pack)
 import           Data.Text.Encoding             (encodeUtf8)
 
-import           Db.Interface
+import           Db
 
 import           Monad
 
@@ -35,6 +36,11 @@ class HasApp env where
 
 instance HasApp AppEnv where
   appEnv = id
+
+db :: HasApp env => DbAct a -> App env a
+db action = do
+  p <- asks (view pool . appEnv)
+  liftIO $ runDb p action
 
 initEnv :: AppDeps -> IO AppEnv
 initEnv deps = do

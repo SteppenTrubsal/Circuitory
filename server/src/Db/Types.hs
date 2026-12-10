@@ -2,11 +2,11 @@
 {-# LANGUAGE TypeOperators #-}
 module Db.Types where
 
-import           Db.Types.Clients
-import           Db.Types.Employees
-import           Db.Types.EmployeesRoles
-import           Db.Types.Roles
-import           Db.Types.UserAccounts
+import           Db.Types.Clients.Scheme
+import           Db.Types.Employees.Scheme
+import           Db.Types.EmployeesRoles.Scheme
+import           Db.Types.Roles.Scheme
+import           Db.Types.UserAccounts.Scheme
 
 import           Squeal.PostgreSQL
 

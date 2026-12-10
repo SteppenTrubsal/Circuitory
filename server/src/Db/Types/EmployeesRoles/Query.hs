@@ -6,9 +6,9 @@ module Db.Types.EmployeesRoles.Query where
 import           Db.Interface.Actions
 import           Db.Interface.Type
 import           Db.Types.Common
-import           Db.Types.Employees      (Employee)
-import           Db.Types.EmployeesRoles (EmployeeRole)
-import           Db.Types.Roles          (Role)
+import           Db.Types.Employees           (Employee)
+import           Db.Types.EmployeesRoles.Type (EmployeeRole)
+import           Db.Types.Roles               (Role)
 import           Db.Utility
 
 import           Squeal.PostgreSQL

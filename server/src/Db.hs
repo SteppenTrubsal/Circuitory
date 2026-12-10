@@ -2,7 +2,7 @@
 {-# LANGUAGE FlexibleContexts  #-}
 {-# LANGUAGE MonoLocalBinds    #-}
 {-# LANGUAGE OverloadedStrings #-}
-module Db where
+module Db(DbPool, DbAct, runDb) where
 
 import           Db.Interface
 import           Db.Types

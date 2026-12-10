@@ -1,7 +1,7 @@
 module Core.Auth.Utilities
   ( newSalt, newToken, dummySalt, dummyHash
   , verifyPassword
-  , authStore
+  , authStore, hashPassword
   ) where
 
 import           Control.Lens

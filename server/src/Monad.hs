@@ -2,6 +2,7 @@
 {-# LANGUAGE GeneralizedNewtypeDeriving #-}
 module Monad where
 
+import           Control.Exception
 import           Control.Monad.Reader
 
 newtype App env a
@@ -13,3 +14,6 @@ runAppIO env (App act) = runReaderT act env
 
 withEnv :: (parent -> child) -> App child a -> App parent a
 withEnv make (App act) = App (withReaderT make act)
+
+abort :: Exception e => e -> App env a
+abort = liftIO . throwIO

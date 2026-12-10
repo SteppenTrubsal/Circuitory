@@ -50,6 +50,7 @@ executable server
             
             Core.Auth,
                 Core.Auth.Cookie,
+                Core.Auth.Credentials,
                 Core.Auth.Session,
                     Core.Auth.Session.Failures,
                     Core.Auth.Session.Stm,
@@ -64,6 +65,7 @@ executable server
                         Core.Auth.Type.Session.Session,
                         Core.Auth.Type.Session.Store,
                     Core.Auth.Type.User,
+                Core.Auth.User,
                 Core.Auth.Utilities,
                     Core.Auth.Utilities.Aargon,
                     Core.Auth.Utilities.New,
@@ -75,6 +77,7 @@ executable server
                 Core.Combinator.Jar,
                 Core.Combinator.Value,
             Core.Deps,
+            Core.Error,
             Core.Serve,
                 Core.Serve.Root,
                     Core.Serve.Root.Auth,
@@ -88,8 +91,9 @@ executable server
                             Core.Serve.Root.Auth.Sales.Order,
                         Core.Serve.Root.Auth.Session,
             Core.Union,
-        
+
         Db,
+            Db.Auth,
             Db.Interface,
                 Db.Interface.Actions,
                 Db.Interface.Error,

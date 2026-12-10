@@ -12,3 +12,6 @@ type AppRoot = App RootEnv
 
 mkRequestEnv :: AppEnv -> RootEnv
 mkRequestEnv = RootEnv
+
+instance HasApp RootEnv where
+  appEnv = core
