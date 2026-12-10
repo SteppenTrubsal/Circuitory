@@ -18,6 +18,7 @@ executable server
             Config.Common,
             Config.Cookies,
             Config.Database,
+            Config.Failures,
             Config.Pool,
         
         Core,
@@ -50,7 +51,9 @@ executable server
             Core.Auth,
                 Core.Auth.Cookie,
                 Core.Auth.Session,
+                    Core.Auth.Session.Failures,
                     Core.Auth.Session.Stm,
+                    Core.Auth.Session.Sweeper,
                 Core.Auth.Type,
                     Core.Auth.Type.JSON,
                     Core.Auth.Type.Role,

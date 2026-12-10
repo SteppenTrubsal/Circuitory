@@ -4,6 +4,7 @@ module Config where
 import           Config.Common
 import           Config.Cookies
 import           Config.Database
+import           Config.Failures
 import           Config.Pool
 
 import           Control.Lens
@@ -21,6 +22,7 @@ data Config = Config
   , _database :: DbConf
   , _dbPool   :: PoolConf
   , _cookies  :: CookieConf
+  , _failure  :: FailuresConf
   }
 makeLenses ''Config
 $(deriveJSON defaultOptions {fieldLabelModifier = drop 1} ''Config)

@@ -41,7 +41,7 @@ lookupAndRenewSSTM st cfg now sid = do
   where
     table = sessions st
 
-renewSession ::CookieConf -> UTCTime -> Session -> Maybe Session
+renewSession :: CookieConf -> UTCTime -> Session -> Maybe Session
 renewSession cfg now session
   | now >= expires session = Nothing
   | otherwise              =
