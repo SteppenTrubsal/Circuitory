@@ -2,6 +2,7 @@
 {-# LANGUAGE TypeOperators #-}
 module Db.Types where
 
+import           Db.Types.Clients
 import           Db.Types.Employees
 import           Db.Types.EmployeesRoles
 import           Db.Types.Roles
@@ -17,4 +18,6 @@ type Electronics =
    , "roles"                   ::: RoleTable
    , "employee_roles"          ::: EmployeeRoleTable
    , "user_accounts"           ::: UserAccountTable
+      -- Справочники
+   , "clients"                 ::: ClientTable
    ]

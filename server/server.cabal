@@ -46,10 +46,24 @@ executable server
                     Core.App.Root.Auth.Sales,
                         Core.App.Root.Auth.Sales.Order,
                     Core.App.Root.Auth.Session,
+            
             Core.Auth,
                 Core.Auth.Session,
                 Core.Auth.Type,
+                    Core.Auth.Type.JSON,
+                    Core.Auth.Type.Role,
+                        Core.Auth.Type.Role.Class,
+                        Core.Auth.Type.Role.Code,
+                    Core.Auth.Type.Session,
+                        Core.Auth.Type.Session.Failure,
+                        Core.Auth.Type.Session.Session,
+                        Core.Auth.Type.Session.Store,
+                    Core.Auth.Type.User,
                 Core.Auth.Utilities,
+                    Core.Auth.Utilities.Aargon,
+                    Core.Auth.Utilities.New,
+                    Core.Auth.Utilities.Password,
+            
             Core.Combinator,
             Core.Deps,
             Core.Serve,
@@ -120,7 +134,11 @@ executable server
         generics-sop,
         bytestring,
         exceptions,
-        stm
+        stm,
+        time,
+        containers,
+        crypton,
+        ram
     hs-source-dirs:     src
     ghc-options:        -O3 -Wall -threaded
     default-language:   Haskell2010
