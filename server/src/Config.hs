@@ -2,6 +2,7 @@
 module Config where
 
 import           Config.Common
+import           Config.Cookies
 import           Config.Database
 import           Config.Pool
 
@@ -19,6 +20,7 @@ data Config = Config
   { _common   :: CommonConf
   , _database :: DbConf
   , _dbPool   :: PoolConf
+  , _cookies  :: CookieConf
   }
 makeLenses ''Config
 $(deriveJSON defaultOptions {fieldLabelModifier = drop 1} ''Config)
