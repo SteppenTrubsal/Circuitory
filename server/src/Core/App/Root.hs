@@ -4,10 +4,11 @@ import           Core.App.Core
 
 import           Monad
 
-data RootEnv
-  = RootEnv
+data RootEnv = RootEnv
+  { core :: AppEnv
+  }
 
 type AppRoot = App RootEnv
 
 mkRequestEnv :: AppEnv -> RootEnv
-mkRequestEnv _ = RootEnv
+mkRequestEnv = RootEnv

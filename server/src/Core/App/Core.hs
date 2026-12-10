@@ -7,6 +7,7 @@ import           Config.Pool
 
 import           Control.Lens
 
+import           Core.Auth
 import           Core.Deps
 
 import           Data.ByteString                (ByteString)
@@ -20,20 +21,30 @@ import           Monad
 import           Squeal.PostgreSQL.Session.Pool
 
 data AppEnv = AppEnv
-  { _conf :: Config
-  , _pool :: DbPool
+  { _conf  :: Config
+  , _pool  :: DbPool
+  , _store :: AuthStore
   }
 makeLenses ''AppEnv
 
 type AppCore = App AppEnv
 
+
+class HasApp env where
+  appEnv :: env -> AppEnv
+
+instance HasApp AppEnv where
+  appEnv = id
+
 initEnv :: AppDeps -> IO AppEnv
 initEnv deps = do
-  pool' <- initDbPool $ config deps
+  pool'  <- initDbPool $ config deps
+  store' <- newAuthStore
 
   pure $ AppEnv
-    { _conf = config deps
-    , _pool = pool'
+    { _conf  = config deps
+    , _pool  = pool'
+    , _store = store'
     }
 
 initDbPool :: Config -> IO DbPool
