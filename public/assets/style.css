@@ -1,0 +1,14 @@
+:root {
+  color-scheme: light;
+  font-family: Inter, system-ui, sans-serif;
+  color: #172f40;
+  background: #f2f6f7;
+  --surface: #fff;
+  --muted: #526674;
+  --line: #dce5e8;
+  --accent: #076753;
+  --accent-hover: #055443;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
