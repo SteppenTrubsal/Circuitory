@@ -15,3 +15,11 @@ mount
   -> ServerT api (App child)
   -> ServerT api (App parent)
 mount api make = hoistServer api (withEnv make)
+
+enter
+  :: HasServer api '[]
+  => Proxy api
+  -> App parent child
+  -> ServerT api (App child)
+  -> ServerT api (App parent)
+enter api make = hoistServer api (descend make)

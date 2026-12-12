@@ -15,6 +15,7 @@ import           Core.App.Root.Auth.Leader
 import           Core.App.Root.Auth.Order
 import           Core.App.Root.Auth.Sales
 import           Core.App.Root.Auth.Session
+import           Core.Auth.Grant
 import           Core.Serve.Root.Auth.Admin
 import           Core.Serve.Root.Auth.Assembler
 import           Core.Serve.Root.Auth.Leader
@@ -31,10 +32,10 @@ import           Servant.Server
 
 serveAuth :: ServerT (NamedRoutes AuthApi) AppAuth
 serveAuth = AuthApi
-  { admin     = mount (Proxy @(NamedRoutes AdminApi))     AdminEnv     serveAdmin
-  , assembler = mount (Proxy @(NamedRoutes AssemblerApi)) AssemblerEnv serveAssembler
-  , leader    = mount (Proxy @(NamedRoutes LeadApi))      LeaderEnv    serveLeader
-  , order     = mount (Proxy @(NamedRoutes OrderApi))     OrderEnv     serveOrder
-  , sales     = mount (Proxy @(NamedRoutes SalesApi))     SalesEnv     serveSales
-  , session   = mount (Proxy @(NamedRoutes SessionApi))   SessionEnv   serveSession
+  { admin     = enter (Proxy @(NamedRoutes AdminApi))     (guarded AdminEnv)     serveAdmin
+  , assembler = enter (Proxy @(NamedRoutes AssemblerApi)) (guarded AssemblerEnv) serveAssembler
+  , leader    = enter (Proxy @(NamedRoutes LeadApi))      (guarded LeaderEnv)    serveLeader
+  , order     = mount (Proxy @(NamedRoutes OrderApi))     OrderEnv               serveOrder
+  , sales     = enter (Proxy @(NamedRoutes SalesApi))     (guarded SalesEnv)     serveSales
+  , session   = mount (Proxy @(NamedRoutes SessionApi))   SessionEnv             serveSession
   }

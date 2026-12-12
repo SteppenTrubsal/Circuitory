@@ -19,6 +19,7 @@ import           Monad
 
 import           Web.Cookie            (SetCookie)
 
+
 signIn :: Credentials -> AppRoot (SetCookie, User)
 signIn creds = do
   u              <- checkCredentials creds

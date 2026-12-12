@@ -23,6 +23,7 @@ executable server
         
         Core,
             Core.Api,
+                Core.Api.Headers,
                 Core.Api.Root,
                     Core.Api.Root.Auth,
                         Core.Api.Root.Auth.Admin,
@@ -51,6 +52,7 @@ executable server
             Core.Auth,
                 Core.Auth.Cookie,
                 Core.Auth.Credentials,
+                Core.Auth.Grant,
                 Core.Auth.Session,
                     Core.Auth.Session.Failures,
                     Core.Auth.Session.Stm,

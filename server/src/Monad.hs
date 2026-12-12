@@ -17,3 +17,8 @@ withEnv make (App act) = App (withReaderT make act)
 
 abort :: Exception e => e -> App env a
 abort = liftIO . throwIO
+
+descend :: App parent child -> App child a -> App parent a
+descend make act = do
+  child <- make
+  withEnv (const child) act

@@ -16,3 +16,4 @@ type AppAuth = App AuthEnv
 
 instance HasApp AuthEnv where
   appEnv = appEnv . root
+

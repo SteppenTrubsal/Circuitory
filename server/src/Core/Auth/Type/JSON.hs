@@ -36,7 +36,7 @@ data Me = Me
   , roleCodes :: [Text]
   }
   deriving stock (Generic)
-  deriving anyclass (FromJSON)
+  deriving anyclass (ToJSON)
 
 toMe :: User -> Me
 toMe u =

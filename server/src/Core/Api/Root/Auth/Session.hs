@@ -1,13 +1,19 @@
 {-# LANGUAGE DerivingStrategies #-}
 {-# LANGUAGE DeriveGeneric      #-}
 {-# LANGUAGE TypeOperators      #-}
+{-# LANGUAGE DataKinds          #-}
 module Core.Api.Root.Auth.Session where
+
+import           Core.Api.Headers
+import           Core.Auth.Type
 
 import           GHC.Generics
 
 import           Servant.API
 
 data SessionApi mode = SessionApi
-  { pending :: mode :- EmptyAPI
+  { me       :: mode :- Get '[JSON] Me
+  , logout   :: mode :- Verb 'DELETE 204 '[JSON] (SetCookieHead NoContent)
+  , password :: mode :- "password" :> ReqBody '[JSON] PasswordChange :> Verb 'PUT 204 '[JSON] NoContent
   }
   deriving stock (Generic)
