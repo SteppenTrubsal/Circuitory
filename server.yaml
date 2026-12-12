@@ -12,3 +12,13 @@ dbPool:
   subPools: 1
   keepOn:   60
   conns:    8
+
+cookies:
+  maxAge:      43200
+  idleTimeout: 1800
+  secureOnly:  true
+  httpOnly:    true
+
+failure:
+  maxAttempts: 3
+  lockTime:    60

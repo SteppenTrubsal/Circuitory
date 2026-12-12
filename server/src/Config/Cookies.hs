@@ -10,7 +10,7 @@ data CookieConf = CookieConf
   { _maxAge      :: NominalDiffTime
   , _idleTimeout :: NominalDiffTime
   , _secureOnly  :: Bool
-  , httpOnly     :: Bool
+  , _httpOnly    :: Bool
   }
 makeLenses ''CookieConf
 $(deriveJSON defaultOptions {fieldLabelModifier = drop 1} ''CookieConf)

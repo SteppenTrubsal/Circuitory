@@ -8,11 +8,12 @@ import           Control.Lens
 
 import           Core.App
 import           Core.App.Core
+import           Core.Auth.Session.Sweeper
 import           Core.Deps
 
 import           Monad
 
-import           Squeal.PostgreSQL (destroyConnectionPool)
+import           Squeal.PostgreSQL         (destroyConnectionPool)
 
 run :: Config -> IO ()
 run cfg =
@@ -20,7 +21,7 @@ run cfg =
 
     putStrLn $ "Running app on: " <> show (env ^. conf . common . port)
 
-    runAppIO env runServer
+    runAppIO env (withSessionSweeper runServer)
 
   where
     deps = AppDeps cfg

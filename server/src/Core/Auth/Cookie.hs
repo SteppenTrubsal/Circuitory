@@ -45,7 +45,7 @@ baseCookie :: CookieConf -> SetCookie
 baseCookie cfg = defaultSetCookie
   { setCookieName     = cookieName
   , setCookiePath     = Just "/"
-  , setCookieHttpOnly = httpOnly cfg
+  , setCookieHttpOnly = cfg ^. httpOnly
   , setCookieSecure   = cfg ^. secureOnly
   , setCookieSameSite = Just sameSiteStrict
   }

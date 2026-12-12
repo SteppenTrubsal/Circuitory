@@ -1,7 +1,7 @@
 {-# LANGUAGE RankNTypes       #-}
 {-# LANGUAGE FlexibleContexts #-}
 {-# LANGUAGE TypeFamilies     #-}
-{-# LANGUAGE InstanceSigs #-}
+{-# LANGUAGE InstanceSigs     #-}
 module Db.Interface.Type.Action where
 
 import           Db.Types

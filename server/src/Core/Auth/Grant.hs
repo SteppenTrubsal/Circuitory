@@ -3,7 +3,8 @@
 {-# LANGUAGE TypeApplications    #-}
 {-# LANGUAGE ScopedTypeVariables #-}
 {-# LANGUAGE OverloadedStrings   #-}
-module Core.Auth.Grant where
+{-# LANGUAGE RoleAnnotations     #-}
+module Core.Auth.Grant(Grant, grant, guarded) where
 
 import           Control.Monad.Reader
 
@@ -22,6 +23,7 @@ import           Servant.Server
 -- Доказательство того, что у пользователя запроса есть роль.
 -- Конструктор не экспортируется: значение выдаёт только 'grant' после
 -- проверки, поэтому ролевое окружение без неё не собрать.
+type role Grant nominal
 newtype Grant (r :: RoleCode)
   = Grant ()
 
