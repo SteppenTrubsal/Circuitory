@@ -21,3 +21,6 @@ cabal.project.local
 cabal.project.local~
 .HTF/
 .ghc.environment.*
+
+public/assets/client.wasm
+public/assets/ghc_wasm_jsffi.js
