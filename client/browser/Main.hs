@@ -1,8 +1,8 @@
 module Main (main) where
 
-import qualified MyLib (someFunc)
+import Counter
 
 foreign export javascript "hs_start" main :: IO ()
 
 main :: IO ()
-main = putStrLn "Hello, Haskell!"
+main = counter

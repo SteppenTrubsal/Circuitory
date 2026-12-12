@@ -80,6 +80,7 @@ executable server
                 Core.Combinator.Value,
             Core.Deps,
             Core.Error,
+            Core.HTML,
             Core.Serve,
                 Core.Serve.Root,
                     Core.Serve.Root.Auth,

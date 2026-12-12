@@ -11,7 +11,11 @@ readPath program args =
 
 main :: IO ()
 main = do
-  let target = ["--project-file=cabal.project.client", "client:exe:client"]
+  let target =
+        [ "--project-file=cabal.project.client"
+        , "--builddir=dist-client"
+        , "client:exe:client"
+        ]
       assets = "public" </> "assets"
 
   callProcess "cabal" ("build" : target)
