@@ -5,3 +5,6 @@ packages:
 package *
     shared:           True
     library-for-ghci: False
+
+with-compiler: wasm32-wasi-ghc-9.14
+with-hc-pkg:   wasm32-wasi-ghc-pkg-9.14

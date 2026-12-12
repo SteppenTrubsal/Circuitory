@@ -2,7 +2,7 @@ module Main (main) where
 
 import qualified MyLib (someFunc)
 
+foreign export javascript "hs_start" main :: IO ()
+
 main :: IO ()
-main = do
-  putStrLn "Hello, Haskell!"
-  MyLib.someFunc
+main = putStrLn "Hello, Haskell!"
