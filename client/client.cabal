@@ -16,12 +16,18 @@ common warnings
 
 library
     import:           warnings
-    exposed-modules:  Counter
-    -- other-modules:
+    exposed-modules:  Launch
+    other-modules:
+        App,
+            App.Action,
+            App.Model,
+            App.Update,
+            App.View,
     -- other-extensions:
     build-depends:    
         base >=4.18 && <4.23,
         miso ^>=1.14,
+        lens,
     hs-source-dirs:   src
     default-language: Haskell2010
 
@@ -40,15 +46,3 @@ executable client
         ghc-options: -no-hs-main -optl-mexec-model=reactor -optl-Wl,--export=hs_start
     else
         buildable: False
-
-test-suite client-test
-    import:           warnings
-    default-language: Haskell2010
-    -- other-modules:
-    -- other-extensions:
-    type:             exitcode-stdio-1.0
-    hs-source-dirs:   test
-    main-is:          Main.hs
-    build-depends:
-        base ^>=4.18.3.0,
-        client

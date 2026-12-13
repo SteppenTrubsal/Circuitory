@@ -1,6 +1,7 @@
 packages:
   server
   protocol
+  client
 
 with-compiler: ghc-9.6.7
 with-hc-pkg:   ghc-pkg-9.6.7
