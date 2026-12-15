@@ -1,16 +1,12 @@
+{-# LANGUAGE TemplateHaskell #-}
 module App.Context where
+
+import           Control.Lens
 
 import           Data.Text        (Text)
 
 import           Protocol.Session
 
-data AppContext = AppContext
-  { authState    :: SessionState
-  , accesRetried :: Bool
-  , revision     :: Int
-  , notice       :: Maybe Text
-  }
-  deriving (Eq)
 
 data SessionState
   = Checking
@@ -19,6 +15,14 @@ data SessionState
   | Unavailable Text
   deriving (Eq)
 
+data AppContext = AppContext
+  { _authState    :: SessionState
+  , _accesRetried :: Bool
+  , _revision     :: Int
+  , _notice       :: Maybe Text
+  }
+  deriving (Eq)
+makeLenses ''AppContext
 
 initContext :: AppContext
 initContext = AppContext

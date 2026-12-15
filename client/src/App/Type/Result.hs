@@ -6,7 +6,7 @@ import           Data.Text (Text)
 data Failure = Failure Int Text
   deriving (Eq)
 
-data Result a = Either Failure a
+type Result a = Either Failure a
 
 
 data Remote a

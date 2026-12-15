@@ -8,6 +8,9 @@ import           App.Model
 import           App.Router
 import           App.Session
 import           App.Type
+import           App.Utility
+
+import           Control.Lens
 
 import           Data.Text         (Text)
 
@@ -15,11 +18,10 @@ import           Miso.Html.Element
 import           Miso.Types
 
 viewApp :: AppModel -> V AppModel AppAction
-viewApp _
-  = vcontext $ \c -> div_ []
-    [ viewAuth (authState c) (revision c)
-    , viewNotice (notice c)
-    ]
+viewApp _ = vcontext $ \c -> div_ []
+  [ viewAuth (c ^. authState) (c ^. revision)
+  , viewNotice (c ^. notice)
+  ]
 
 viewAuth :: SessionState -> Int -> V AppModel AppAction
 viewAuth Checking _          = "session" +> session
