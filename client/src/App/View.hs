@@ -2,22 +2,38 @@
 module App.View where
 
 import           App.Action
+import           App.Context
+import           App.Login
 import           App.Model
+import           App.Router
+import           App.Session
+import           App.Type
 
-import           Control.Lens
+import           Data.Text         (Text)
 
 import           Miso.Html.Element
-import           Miso.Html.Event
-import           Miso.Html.Property
 import           Miso.Types
 
-viewApp :: AppModel -> View context props AppModel AppAction
-viewApp appMod = vfrag
-      [ button_
-          [ onClick Add, id_ "add" ]
-          [ "+" ]
-      , text (ms (appMod ^. m))
-      , button_
-          [ onClick Sub, id_ "subtract" ]
-          [ "-" ]
-      ]
+viewApp :: AppModel -> V AppModel AppAction
+viewApp _
+  = vcontext $ \c -> div_ []
+    [ viewAuth (authState c) (revision c)
+    , viewNotice (notice c)
+    ]
+
+viewAuth :: SessionState -> Int -> V AppModel AppAction
+viewAuth Checking _          = "session" +> session
+viewAuth (Unavailable msg) _ = err msg
+viewAuth Guest _             = "login" +> login
+viewAuth (Authed me) r       = ms ("router-" <> str r) +> router me
+
+viewNotice :: Maybe Text -> V AppModel AppAction
+viewNotice Nothing    = blank
+viewNotice (Just msg) = note msg
+
+
+err :: Text -> V AppModel AppAction
+err msg = box "auth" [box "panel" [alert msg,button "Повторить" Retry]]
+
+note :: Text -> V AppModel AppAction
+note msg = box "toast" [txt msg, button "Закрыть" Dismiss]

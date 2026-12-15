@@ -1,13 +1,9 @@
-{-# LANGUAGE TemplateHaskell #-}
 module App.Model where
 
-import           Control.Lens
 
-data AppModel = AppModel
-  { _m :: Int
-  }
+data AppModel
+  = AppModel
   deriving (Eq)
-makeLenses ''AppModel
 
-initAppModel :: Int -> AppModel
+initAppModel :: AppModel
 initAppModel = AppModel

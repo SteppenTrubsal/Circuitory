@@ -1,5 +1,5 @@
 module App.Action where
 
 data AppAction
-  = Add
-  | Sub
+  = Dismiss
+  | Retry
