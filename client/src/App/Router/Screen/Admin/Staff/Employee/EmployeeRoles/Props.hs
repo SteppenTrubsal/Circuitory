@@ -1,11 +1,8 @@
-{-# LANGUAGE TemplateHaskell   #-}
 {-# LANGUAGE OverloadedStrings #-}
 module App.Router.Screen.Admin.Staff.Employee.EmployeeRoles.Props where
 
 import           App.Router.Screen.Editor
 import           App.Utility
-
-import           Control.Lens
 
 import qualified Data.Map                 as M
 import           Data.Set                 (Set)
@@ -17,11 +14,10 @@ import           Protocol.Employee
 
 
 data EmplRolesProps = EmplRolesProps
-  { _handle :: Text
-  , _roles  :: Set Role
+  { handle :: Text
+  , roles  :: Set Role
   }
   deriving (Eq)
-makeLenses ''EmplRolesProps
 
 formSpec :: EmplRolesProps -> Form
 formSpec (EmplRolesProps key codes) =

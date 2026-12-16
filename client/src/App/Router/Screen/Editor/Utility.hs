@@ -67,3 +67,12 @@ change _ d = d
 
 createdDocument :: Text -> Destination
 createdDocument prefix _ response = GoTo . (prefix <>) . T.pack . show <$> decodeCreated response
+
+emptyEditor :: Editor
+emptyEditor = Editor
+  { draft   = draftOf []
+  , layout  = Loading
+  , opened  = False
+  , busy    = False
+  , message = ""
+  }

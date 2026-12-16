@@ -12,6 +12,6 @@ import           Miso.State
 
 updateCreateAcc :: CreateAccAct -> E Text Editor CreateAccAct
 updateCreateAcc (CreateAccAct act) = do
-  key <- getProps
+  key   <- getProps
   state <- get
   edit (formSpec key) state id CreateAccAct act
