@@ -12,37 +12,38 @@ import           Control.Lens                  ((^.))
 
 import           Miso.Html.Element
 import           Miso.Html.Event
+import           Miso.Types                    (vprops, (+>))
 
 import           Protocol.Session
 
-viewUM :: UMModel -> V UMModel UMAction
-viewUM model
-  = box "user"
-    [ usname model
-    , if not (model ^. menuOpen)
-        then blank
-        else dropdown model
+viewUM :: UMModel -> V Me UMModel UMAction
+viewUM model =
+  box "user"
+    [ usname
+    , if model ^. menuOpen
+        then dropdown model
+        else blank
     ]
 
-usname :: UMModel -> V UMModel UMAction
-usname model =
+usname :: V Me UMModel UMAction
+usname = vprops $ \me ->
   button_
     [ css "user-name"
     , onClick Toggle
     ]
-    [ txt (model ^. currUser . mName)
+    [ txt (me ^. mName)
     , " ▾"
     ]
 
-dropdown :: UMModel -> V UMModel UMAction
-dropdown model =
+dropdown :: UMModel -> V Me UMModel UMAction
+dropdown model = vprops $ \me ->
   box "dropdown"
-    [ strong_ [] [txt (model ^. currUser . mName)]
+    [ strong_ [] [txt (me ^. mName)]
 
     , ul_ []
       [ li_ [] [txt name]
       | (code, name) <- roles
-      , has (model ^. currUser) code
+      , has me code
       ]
 
     , if model ^. changePwd

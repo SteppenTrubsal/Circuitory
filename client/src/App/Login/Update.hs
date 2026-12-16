@@ -18,7 +18,7 @@ import           Miso.Subscription
 import           Protocol.Session
 
 
-updateLogin :: LoginAction -> Effect AppContext () LoginModel LoginAction
+updateLogin :: LoginAction -> E () LoginModel LoginAction
 updateLogin act = do
   case act of
     Prepare      -> prepare
@@ -29,34 +29,34 @@ updateLogin act = do
     Finished x   -> finished x
 
 
-prepare :: Effect AppContext () LoginModel LoginAction
+prepare :: E () LoginModel LoginAction
 prepare = io $ do
   uri <- getURI
   replace "/login"
   pure (Prepared uri)
 
-prepared :: URI -> Effect AppContext () LoginModel LoginAction
+prepared :: URI -> E () LoginModel LoginAction
 prepared uri = do
   busy     .= False
   err      .= ""
   returnTo ?= uri
 
-username :: Text -> Effect AppContext () LoginModel LoginAction
+username :: Text -> E () LoginModel LoginAction
 username n = do
   name .= n
   err  .= ""
 
-password :: Text -> Effect AppContext () LoginModel LoginAction
+password :: Text -> E () LoginModel LoginAction
 password p = do
   pwd .= p
   err .= ""
 
-maybeSignIn :: Effect AppContext () LoginModel LoginAction
+maybeSignIn :: E () LoginModel LoginAction
 maybeSignIn = do
   isBusy <- use busy
   unless isBusy signIn
 
-signIn :: Effect AppContext () LoginModel LoginAction
+signIn :: E () LoginModel LoginAction
 signIn = do
   busy .= True
   err  .= ""
@@ -75,7 +75,7 @@ signIn = do
         pure (Finished (Right me))
       Left failure -> pure (Finished (Left failure))
 
-finished :: Result Me -> Effect AppContext () LoginModel LoginAction
+finished :: Result Me -> E () LoginModel LoginAction
 finished (Left (Failure code message)) = do
   pwd  .= ""
   busy .= False

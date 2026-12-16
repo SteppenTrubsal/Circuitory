@@ -12,7 +12,7 @@ import           Control.Lens
 import           Miso.Effect
 
 
-updateSession :: SessionAction -> Effect AppContext () SessionModel SessionAction
+updateSession :: SessionAction -> E () SessionModel SessionAction
 updateSession Restore         = io $
   Restored <$> readApi "/auth/session"
 updateSession (Restored resp) = modifyContext_ $ do

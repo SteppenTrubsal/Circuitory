@@ -5,19 +5,14 @@ import           Control.Lens
 
 import           Miso.Subscription
 
-import           Protocol.Session
-
-
 data RouterModel = RouterModel
-  { _currUser :: Me
-  , _currUri  :: Maybe URI
+  { _currUri  :: Maybe URI
   , _menuOpen :: Bool
   }
   deriving (Eq)
 makeLenses ''RouterModel
 
-initRouterModel :: Me -> RouterModel
-initRouterModel me = RouterModel
-  me
+initRouterModel :: RouterModel
+initRouterModel = RouterModel
   Nothing
   False

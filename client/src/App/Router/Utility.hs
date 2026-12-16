@@ -15,11 +15,11 @@ import           Miso.Types
 import           Protocol
 
 
-sidebar :: Page -> V m a
+sidebar :: Page -> V p m a
 sidebar page
   = aside_ [css "sidebar"] $ sidenav page
 
-sidenav :: Page -> [V m a]
+sidenav :: Page -> [V p m a]
 sidenav page
   = [ nav_ [] (h2_ [] [txt caption] : map item entries)
     | (caption,group) <- sections
@@ -35,20 +35,20 @@ sidenav page
       [ txt label
       ]
 
-denied :: V m a
+denied :: V p m a
 denied = panel "Раздел недоступен" [link "/orders" "К заказам"]
 
 
-notFound :: V m a
+notFound :: V p m a
 notFound = panel "Страница не найдена" [link "/orders" "К заказам"]
 
-back :: Text -> Text -> [V m a] -> V m a
+back :: Text -> Text -> [V p m a] -> V p m a
 back url name children = vfrag (link url ("<-" <> name) : children)
 
 selectedTab :: Page -> Text -> Text
 selectedTab page fallback = fromMaybe fallback (lookup "tab" (query page))
 
-orderFilter :: Page -> Text -> V m a
+orderFilter :: Page -> Text -> V p m a
 orderFilter page url = case parseNumber (param page "orderNumber") of
   Just number -> link url ("Заказ №" <> str number <> " ×")
   Nothing     -> blank

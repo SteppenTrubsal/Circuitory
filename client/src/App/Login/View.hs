@@ -3,7 +3,7 @@ module App.Login.View where
 
 import           App.Login.Action
 import           App.Login.Model
-import           App.Type.Ui
+import           App.Type.Miso
 import           App.Utility.Ui
 
 import           Control.Lens
@@ -12,7 +12,7 @@ import           Miso.Html.Element
 import           Miso.Html.Event
 import           Miso.Html.Property (autocomplete_, autofocus_, required_)
 
-viewLogin :: LoginModel -> V LoginModel LoginAction
+viewLogin :: LoginModel -> V () LoginModel LoginAction
 viewLogin model = main_ [css "auth"]
   [ box "login"
     [ box "identity" [span_ [css "symbol"] ["C"],"Circuitory"]
@@ -21,7 +21,7 @@ viewLogin model = main_ [css "auth"]
     ]
   ]
 
-forma :: LoginModel -> [V LoginModel LoginAction]
+forma :: LoginModel -> [V () LoginModel LoginAction]
 forma model =
   [ field "Логин"
     ( input "text" (model ^. name) Username

@@ -10,5 +10,5 @@ import           Miso.Html.Element
 import           Miso.Html.Property
 
 
-viewSession :: SessionModel -> V SessionModel SessionAction
+viewSession :: SessionModel -> V () SessionModel SessionAction
 viewSession _ = p_ [css "loading", role_ "status"] ["Проверяем вход…"]

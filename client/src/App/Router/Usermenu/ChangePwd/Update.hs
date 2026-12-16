@@ -1,5 +1,9 @@
 module App.Router.Usermenu.ChangePwd.Update where
-import           App.Context (AppContext)
+
+import           App.Router.Usermenu.ChangePwd.Action
+import           App.Router.Usermenu.ChangePwd.Model
+import           App.Type.Miso
 
 
-updatePassword :: PasswordChangeAction -> Effect AppContext
+updatePassword :: PasswordChangeAction -> E () ChangePwdModel PasswordChangeAction
+updatePassword = undefined

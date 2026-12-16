@@ -16,7 +16,7 @@ import qualified Data.Text            as T
 import           Data.Text.Encoding   (decodeUtf8, encodeUtf8)
 
 import           Miso.DSL
-import           Miso.Effect          (Effect, modifyContext_)
+import           Miso.Effect          (modifyContext_)
 import           Miso.String          (MisoString, fromMisoString, ms)
 
 import           Protocol
@@ -85,7 +85,7 @@ readApi :: FromJSON a => Text -> IO (Result a)
 readApi path = (>>= decodeBody) <$> request (Request "GET" path Nothing)
 
 
-handleAccess :: Result a -> Effect AppContext p m action
+handleAccess :: Result a -> E p m action
 handleAccess (Left (Failure 401 _)) = modifyContext_ $ do
   authState .= Guest
   notice    .= Nothing

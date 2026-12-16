@@ -1,15 +1,15 @@
 module App.Router.Usermenu.Update where
 
-import           App.Context
 import           App.Router.Usermenu.Action
 import           App.Router.Usermenu.Model
+import           App.Type.Miso
 
 import           Control.Lens
 
-import           Miso.Effect
+import           Protocol.Session
 
 
-updateUsermenu :: UMAction -> Effect AppContext () UMModel UMAction
+updateUsermenu :: UMAction -> E Me UMModel UMAction
 updateUsermenu Toggle         = do
   menuOpen  %= not
   changePwd .= False

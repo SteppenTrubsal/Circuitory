@@ -60,7 +60,7 @@ library
             App.Type,
                 App.Type.Logic,
                 App.Type.Result,
-                App.Type.Ui,
+                App.Type.Miso,
             App.Update,
             App.Utility,
                 App.Utility.Http,

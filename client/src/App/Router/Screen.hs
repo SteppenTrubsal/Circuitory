@@ -11,6 +11,6 @@ import           Data.Maybe
 import           GHC.Base
 
 
-screen :: Page -> V m a
+screen :: Page -> V p m a
 screen page = fromMaybe notFound $
   operations page <|> directories page <|> administration page

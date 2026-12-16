@@ -3,15 +3,18 @@ module App.Router.Update where
 import           App.Context
 import           App.Router.Action
 import           App.Router.Model
+import           App.Type.Miso
 
 import           Control.Lens
 
 import           Miso.Effect
 import           Miso.Subscription (getURI)
 
+import           Protocol.Session
 
 
-updateRouter :: RouterAction -> Effect AppContext () RouterModel RouterAction
+
+updateRouter :: RouterAction -> E Me RouterModel RouterAction
 updateRouter Init           = io $
   Location <$> getURI
 updateRouter ToggleMenu     = do
