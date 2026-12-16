@@ -3,15 +3,18 @@ module App.Router.View where
 
 import           App.Router.Action
 import           App.Router.Model
+import           App.Router.Screen
+import           App.Router.Usermenu
+import           App.Router.Utility
 import           App.Type.Ui
 import           App.Utility
 
 import           Control.Lens
 
-import           Miso.Html.Element  hiding (data_)
+import           Miso.Html.Element   hiding (data_)
 import           Miso.Html.Event
 import           Miso.Html.Property
-import           Miso.Prelude       hiding (model, page, screen)
+import           Miso.Prelude        hiding (model, page, screen)
 
 
 viewRouter :: RouterModel -> V RouterModel RouterAction
@@ -41,8 +44,3 @@ viewRouter model =
         open = model ^. menuOpen
         page = pageAt me uri
         key  = ms (str uri)
-
-screen = undefined
-sidebar = undefined
-denied = undefined
-userMenu = undefined

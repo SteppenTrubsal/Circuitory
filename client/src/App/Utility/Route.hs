@@ -3,6 +3,8 @@ module App.Utility.Route where
 
 import           App.Type
 
+import           Control.Lens              ((^.))
+
 import           Data.Aeson                (decodeStrict', encode)
 import qualified Data.ByteString           as B
 import qualified Data.ByteString.Lazy      as BL
@@ -57,7 +59,7 @@ sections =
   ]
 
 has :: Me -> Role -> Bool
-has me role = elem role $ mRoleCodes me
+has me role = elem role $ me ^. mRoleCodes
 
 home :: Me -> Text
 home me = maybe "orders" snd $ find (has me . fst) $

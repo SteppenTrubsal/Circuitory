@@ -1,6 +1,9 @@
-{-# LANGUAGE DeriveGeneric  #-}
-{-# LANGUAGE DeriveAnyClass #-}
+{-# LANGUAGE DeriveGeneric   #-}
+{-# LANGUAGE DeriveAnyClass  #-}
+{-# LANGUAGE TemplateHaskell #-}
 module Protocol.Session where
+
+import           Control.Lens
 
 import           Data.Aeson    (FromJSON, ToJSON)
 import           Data.Set      (Set)
@@ -11,10 +14,11 @@ import           GHC.Generics  (Generic)
 import           Protocol.Code (Role)
 
 data Me = Me
-  { mName      :: Text
-  , mRoleCodes :: Set Role
+  { _mName      :: Text
+  , _mRoleCodes :: Set Role
   }
   deriving (Eq, Generic, FromJSON, ToJSON)
+makeLenses ''Me
 
 data Credentials = Credentials
   { cUsername :: Text
