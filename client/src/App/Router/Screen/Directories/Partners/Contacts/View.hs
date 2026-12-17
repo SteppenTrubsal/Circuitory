@@ -48,7 +48,7 @@ contactRow url entry@(DirectoryEntry key contact) =
   , False
   , [ txt (cdName contact)
     , txt (cdPhone contact)
-    , txt (fromMaybe "—" (cdEmail contact))
+    , txt (fromMaybe "-" (cdEmail contact))
     , mountWithProps_ (ms ("edit" <> encodeParam key)) props contactForm
     ]
   )

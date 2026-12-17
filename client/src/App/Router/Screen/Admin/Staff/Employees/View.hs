@@ -48,8 +48,8 @@ employeeRow (DirectoryEntry key person) =
   , False
   , [ link ("/employees/" <> encodeParam key) (eFullName person)
     , txt (ePosition person)
-    , txt (fromMaybe "—" (ePhone person))
-    , txt (maybe "—" aUsername account)
+    , txt (fromMaybe "-" (ePhone person))
+    , txt (maybe "-" aUsername account)
     , txt (yesNo (eActive person))
     , txt (maybe "Нет записи" (yesNo . aEnabled) account)
     , txt (T.intercalate ", " assigned)
