@@ -1,6 +1,6 @@
 module App.Router.Screen where
 
-import           App.Router.Screen.Administration
+import           App.Router.Screen.Admin
 import           App.Router.Screen.Directories
 import           App.Router.Screen.Operations
 import           App.Router.Utility

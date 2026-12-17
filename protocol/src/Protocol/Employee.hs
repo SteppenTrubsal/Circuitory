@@ -34,7 +34,7 @@ data RoleChoice = RoleChoice
   }
   deriving (Eq, Generic, FromJSON, ToJSON)
 
-data EmployeeInput = EmpoyeeInput
+data EmployeeInput = EmployeeInput
   { eiFullName :: Text
   , eiPosition :: Text
   , eiPhone    :: Maybe Text
