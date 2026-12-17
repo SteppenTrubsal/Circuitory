@@ -1,3 +1,5 @@
+import "./navigation.js";
+
 // Browser loader for the GHC WASM reactor.
 try {
   const { WASI, OpenFile, File, ConsoleStdout } = await import("./wasi/index.js");
