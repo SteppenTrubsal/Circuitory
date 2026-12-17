@@ -1,0 +1,9 @@
+.facts {
+  gap: 14px 36px;
+  align-items: start;
+}
+
+dd {
+  font-weight: 550;
+  overflow-wrap: anywhere;
+}

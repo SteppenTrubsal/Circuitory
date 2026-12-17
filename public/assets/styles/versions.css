@@ -1,0 +1,11 @@
+.versions {
+  display: grid;
+  grid-template-columns: 196px minmax(0, 1fr);
+  gap: 16px;
+}
+
+.versions .tabs {
+  align-self: start;
+  gap: 2px;
+  border: none;
+}

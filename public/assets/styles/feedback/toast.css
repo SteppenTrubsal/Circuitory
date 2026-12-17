@@ -1,0 +1,17 @@
+.toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 16px;
+  z-index: 9;
+  border-radius: 10px;
+  background: #123d36;
+  color: white;
+  box-shadow: 0 8px 24px #172f401c;
+}
+
+.toast button {
+  margin-left: 16px;
+  min-height: 30px;
+  padding: 5px 10px;
+}

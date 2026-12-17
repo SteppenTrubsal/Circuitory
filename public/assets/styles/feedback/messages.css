@@ -1,0 +1,17 @@
+.hint, .loading, dt {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.boot-status, body > div > .loading {
+  padding: 32px;
+  text-align: center;
+}
+
+.warning {
+  padding: 10px 12px;
+  background: #fff3e3;
+  color: #894208;
+  border-radius: 6px;
+  white-space: normal;
+}

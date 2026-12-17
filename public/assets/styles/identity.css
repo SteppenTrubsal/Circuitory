@@ -1,0 +1,36 @@
+.identity {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 740;
+  letter-spacing: -.035em;
+  color: #172f40;
+}
+
+.identity:hover {
+  text-decoration: none;
+}
+
+.symbol {
+  display: inline-grid;
+  place-content: center;
+  background: var(--accent);
+  color: white;
+  font: bold 22px/1 system-ui;
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  position: relative;
+}
+
+.symbol::after {
+  content: "";
+  height: 4px;
+  width: 4px;
+  border-radius: 50%;
+  position: absolute;
+  background: #8af3c3;
+  right: 8px;
+  top: 14px;
+}

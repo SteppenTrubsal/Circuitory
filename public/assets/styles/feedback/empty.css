@@ -1,0 +1,14 @@
+.empty {
+  display: grid;
+  gap: 14px;
+  justify-items: center;
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--muted);
+}
+
+.workspace > .empty {
+  background: white;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}

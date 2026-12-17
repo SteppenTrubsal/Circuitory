@@ -1,0 +1,23 @@
+.workspace {
+  margin-left: 216px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 24px;
+}
+
+.workspace > a {
+  justify-self: start;
+}
+
+.heading, .actions, .tools, .facts, .tabs {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.heading {
+  justify-content: space-between;
+  min-height: 38px;
+}

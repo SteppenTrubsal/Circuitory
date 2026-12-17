@@ -1,0 +1,16 @@
+.mobile-nav {
+  display: inline-flex;
+}
+
+.subtitle, .sidebar {
+  display: none;
+}
+
+.menu-open .sidebar {
+  display: block;
+  box-shadow: 12px 14px 22px #172f4010;
+}
+
+.workspace {
+  margin: 0;
+}

@@ -1,0 +1,32 @@
+.topbar {
+  padding: 0 12px;
+  gap: 10px;
+}
+
+.topbar .identity {
+  font-size: 0;
+  gap: 0;
+}
+
+.workspace, .panel, .dialog .sheet {
+  padding: 14px;
+}
+
+.login {
+  padding: 24px;
+}
+
+.fields, .versions {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.heading {
+  align-items: start;
+  flex-direction: column;
+}
+
+.tabs {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  white-space: nowrap;
+}

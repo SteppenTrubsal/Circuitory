@@ -1,0 +1,40 @@
+.registry > .scroll {
+  max-height: none;
+  overflow: visible;
+}
+
+.registry > .scroll > table > thead {
+  display: none;
+}
+
+.registry > .scroll > table, .registry > .scroll > table > tbody {
+  display: block;
+}
+
+.registry > .scroll > table > tbody > tr {
+  display: grid;
+  gap: 8px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
+}
+
+.registry > .scroll > table > tbody > tr > td {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: center;
+  border: 0;
+  height: auto;
+  padding: 0;
+  overflow-wrap: anywhere;
+}
+
+.registry > .scroll > table > tbody > tr > td::before {
+  content: attr(data-label);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.registry td .actions {
+  flex-wrap: wrap;
+}

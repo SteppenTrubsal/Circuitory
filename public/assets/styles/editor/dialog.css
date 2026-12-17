@@ -1,0 +1,19 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 6;
+  display: grid;
+  padding: 16px;
+  place-items: center;
+  background: #102b3e66;
+}
+
+.dialog .sheet {
+  width: min(600px, 100%);
+  padding: 24px;
+  background: white;
+  border-radius: 12px;
+  max-height: 92dvh;
+  overflow: auto;
+  text-align: left;
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="640" viewBox="0 0 1240 640" fill="none">
+  <g id="traces" stroke="#9ccdc0" stroke-width="2">
+    <path d="M473 254H378L246 122H164M473 276H334L246 188H82M473 298H312L268 254H142L98 298H32M473 320H186L120 386H54M473 342H208L98 452H34M473 364H252L120 496H32M473 386H296L164 518V562"/>
+    <g fill="#f2f6f7">
+      <circle cx="164" cy="122" r="6"/><circle cx="82" cy="188" r="6"/>
+      <circle cx="32" cy="298" r="6"/><circle cx="54" cy="386" r="6"/>
+      <circle cx="34" cy="452" r="6"/><circle cx="32" cy="496" r="6"/>
+      <circle cx="164" cy="562" r="6"/>
+    </g>
+    <path stroke="#539b8c" d="M312 298H264M246 188H198M230 452L264 418"/>
+  </g>
+  <use href="#traces" transform="rotate(180 620 320)"/>
+</svg>

@@ -1,0 +1,22 @@
+.fields {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(204px, 100%), 1fr));
+  align-items: end;
+}
+
+.line {
+  padding: 14px 0;
+  margin-bottom: 10px;
+  border-top: 1px solid var(--line);
+}
+
+.line button {
+  justify-self: start;
+}
+
+.picker {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}

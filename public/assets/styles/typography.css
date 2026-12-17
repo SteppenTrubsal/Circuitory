@@ -1,0 +1,40 @@
+body {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+h1, h2, h3, p, ul, dl, dd {
+  margin: 0;
+}
+
+h1 {
+  font-size: 24px;
+  letter-spacing: -.025em;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 18px;
+  letter-spacing: -.015em;
+}
+
+h3 {
+  font-size: 15px;
+}
+
+a, summary {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+a:hover, summary:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 3px solid #44b39b;
+  outline-offset: 3px;
+}

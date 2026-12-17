@@ -1,0 +1,34 @@
+@import url("./styles/base.css");
+@import url("./styles/typography.css");
+
+@import url("./styles/controls/common.css");
+@import url("./styles/controls/buttons.css");
+@import url("./styles/controls/inputs.css");
+@import url("./styles/controls/fields.css");
+
+@import url("./styles/feedback/messages.css");
+@import url("./styles/feedback/toast.css");
+
+@import url("./styles/identity.css");
+@import url("./styles/login.css");
+
+@import url("./styles/layout/topbar.css");
+@import url("./styles/layout/user-menu.css");
+@import url("./styles/layout/sidebar.css");
+@import url("./styles/layout/workspace.css");
+@import url("./styles/layout/tabs.css");
+@import url("./styles/versions.css");
+@import url("./styles/layout/panels.css");
+@import url("./styles/facts.css");
+
+@import url("./styles/tables/filters.css");
+@import url("./styles/feedback/empty.css");
+@import url("./styles/tables/table.css");
+@import url("./styles/status.css");
+
+@import url("./styles/editor/dialog.css");
+@import url("./styles/editor/fields.css");
+
+@import url("./styles/responsive/tablet.css") (max-width: 960px);
+@import url("./styles/responsive/mobile.css") (max-width: 640px);
+@import url("./styles/responsive/registry.css") (max-width: 640px);

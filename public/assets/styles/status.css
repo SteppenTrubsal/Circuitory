@@ -1,0 +1,33 @@
+.badge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 550;
+  color: #435867;
+  background: #edf1f3;
+  white-space: nowrap;
+}
+
+.badge:is(.production, .assembling, .in_progress, .quality) {
+  color: #225595;
+  background: #e9f2ff;
+}
+
+.badge:is(.ready, .received, .completed) {
+  color: #076753;
+  background: #dff5e9;
+}
+
+.badge:is(.paused, .partial, .ordered, .awaiting_check) {
+  color: #8c5206;
+  background: #fff1d2;
+}
+
+.late {
+  color: #af322d;
+}
+
+.late small {
+  display: block;
+}

@@ -1,0 +1,22 @@
+form, .field {
+  display: grid;
+  gap: 16px;
+}
+
+.field {
+  gap: 6px;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.field input, .field select {
+  font-weight: 400;
+  width: 100%;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+}
