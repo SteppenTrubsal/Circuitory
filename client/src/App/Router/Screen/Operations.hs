@@ -4,4 +4,4 @@ import           App.Type
 
 
 operations :: Page -> Maybe (V p m a)
-operations = undefined
+operations _ = Nothing

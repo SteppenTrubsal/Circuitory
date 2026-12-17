@@ -3,7 +3,7 @@ module App.Router.Screen.Editor
   ( module App.Router.Screen.Editor.Fields
   , module App.Router.Screen.Editor.Type
   , module App.Router.Screen.Editor.Utility
-  , simple, choices, edit, renderEditor, renderEditorWith
+  , simple, checked, choices, edit, renderEditor, renderEditorWith
   ) where
 
 import           App.Context

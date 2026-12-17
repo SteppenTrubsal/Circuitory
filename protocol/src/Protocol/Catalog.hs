@@ -72,9 +72,9 @@ data PartInput = PartInput
   deriving (Eq, Generic, FromJSON, ToJSON)
 
 data ModelInput = ModelInput
-  { miCode     :: Text
-  , miName     :: Text
-  , miUnitCode :: Text
+  { miCode :: Text
+  , miName :: Text
+  , miDesc :: Maybe Text
   }
   deriving (Eq, Generic, FromJSON, ToJSON)
 
