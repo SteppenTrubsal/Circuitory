@@ -223,7 +223,8 @@ executable server
         crypton,
         ram,
         cookie,
-        http-types
+        http-types,
+        scientific
     hs-source-dirs:     src
     ghc-options:        -O3 -Wall -threaded
     default-language:   Haskell2010
