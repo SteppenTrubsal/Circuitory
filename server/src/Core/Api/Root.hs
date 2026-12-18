@@ -5,13 +5,14 @@ module Core.Api.Root where
 
 import           Core.Api.Headers
 import           Core.Api.Root.Auth
-import           Core.Auth.Type
 import           Core.Combinator
 import           Core.HTML
 
 import           Data.ByteString    (ByteString)
 
 import           GHC.Generics
+
+import           Protocol.Session   (Credentials, Me)
 
 import           Servant.API
 

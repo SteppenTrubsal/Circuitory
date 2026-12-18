@@ -1,13 +1,18 @@
-{-# LANGUAGE DerivingStrategies #-}
-{-# LANGUAGE DeriveGeneric      #-}
-{-# LANGUAGE TypeOperators      #-}
+{-# LANGUAGE DataKinds #-}
+{-# LANGUAGE DeriveGeneric #-}
+{-# LANGUAGE TypeOperators #-}
 module Core.Api.Root.Auth.Order where
 
-import           GHC.Generics
+import           Data.Int       (Int64)
+
+import           GHC.Generics   (Generic)
+
+import           Protocol.Sales
 
 import           Servant.API
 
 data OrderApi mode = OrderApi
-  { pending :: mode :- EmptyAPI
+  { listOrders :: mode :- Get '[JSON] [OrderSummary]
+  , getOrder   :: mode :- Capture "number" Int64 :> Get '[JSON] Order
   }
-  deriving stock (Generic)
+  deriving (Generic)

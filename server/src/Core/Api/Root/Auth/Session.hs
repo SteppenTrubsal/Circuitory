@@ -5,9 +5,10 @@
 module Core.Api.Root.Auth.Session where
 
 import           Core.Api.Headers
-import           Core.Auth.Type
 
 import           GHC.Generics
+
+import           Protocol.Session (Me, PasswordChange)
 
 import           Servant.API
 
