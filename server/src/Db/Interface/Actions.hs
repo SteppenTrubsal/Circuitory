@@ -33,3 +33,6 @@ affected statement input = DbAct $ do
 
 relation :: KnownSymbol name => Alias name -> Aliased (QualifiedAlias "electronics") (name ::: name)
 relation name = QualifiedAlias `As` name
+
+invalid :: Text -> DbAct a
+invalid message = DbAct (throwM (InvalidInput message))
