@@ -4,10 +4,10 @@
 {-# LANGUAGE DataKinds          #-}
 module Db.Types.Clients.Query where
 
-import           Data.Text         (Text)
+import           Data.Text             (Text)
 
 import           Db.Interface.Type
-import           Db.Types.Clients
+import           Db.Types.Clients.Type (Client)
 import           Db.Types.Common
 import           Db.Utility
 

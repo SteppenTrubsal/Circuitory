@@ -1,7 +1,12 @@
 module Db.Types.Employees
-  ( Employee(..)
+  ( Employee (..)
   , EmployeeTable
+  , EmployeeDetails (EmployeeDetails)
+  , listEmployees
   , getEmployee
+  , createEmployee
+  , updateEmployee
+  , setEmployeeActive
   ) where
 
 import           Db.Types.Employees.Query

@@ -1,7 +1,9 @@
 module Db.Types.EmployeesRoles
-  ( EmployeeRole
+  ( EmployeeRole (..)
   , EmployeeRoleTable
   , rolesForEmployee
+  , assignRole
+  , revokeRole
   ) where
 
 import           Db.Types.EmployeesRoles.Query

@@ -10,7 +10,7 @@ import           Db.Types.Components.Type     (Component)
 import           Db.Types.CustomerOrders.Type (CustomerOrder)
 import           Db.Types.OrderLines.Type     (OrderLine)
 import           Db.Types.PurchaseLines.Type  (PurchaseLine)
-import           Db.Types.Views
+import           Db.Types.Views.Type          (ComponentStock, ModelStock, OrderLineStock, OrderTotal, PurchaseLineProgress)
 
 import           Squeal.PostgreSQL
 

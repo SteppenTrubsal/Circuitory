@@ -1,7 +1,12 @@
 module Db.Types.UserAccounts
-  ( UserAccount(..)
+  ( UserAccount (..)
   , UserAccountTable
-  , getAccount, findAccount, changePassword
+  , AccountDetails (AccountDetails)
+  , findAccount
+  , getAccount
+  , createAccount
+  , changePassword
+  , setAccountEnabled
   ) where
 
 import           Db.Types.UserAccounts.Query

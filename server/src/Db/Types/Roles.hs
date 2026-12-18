@@ -1,7 +1,11 @@
 module Db.Types.Roles
-  ( Role(..)
+  ( Role (..)
   , RoleTable
-  , RoleDetails
+  , RoleDetails (RoleDetails)
+  , listRoles
+  , getRole
+  , createRole
+  , updateRole
   ) where
 
 import           Db.Types.Roles.Query
