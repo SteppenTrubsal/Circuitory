@@ -2,7 +2,7 @@
 {-# LANGUAGE DeriveAnyClass #-}
 module Protocol.Warehouse where
 
-import           Data.Aeson          (FromJSON, ToJSON)
+import           Data.Aeson          (FromJSON, ToJSON(..))
 import           Data.Text           (Text)
 
 import           GHC.Generics        (Generic)
@@ -76,6 +76,19 @@ data ProductStock = ProductStock
   , psLines    :: [LineStock]
   }
   deriving (Eq, Generic, FromJSON, ToJSON)
+
+-- Вариант ответа определяет параметр type. Клиент декодирует массив
+-- сразу в выбранный тип, в том числе когда массив пуст.
+data StockResponse
+  = ComponentBalances [ComponentStock]
+  | ProductBalances [ProductStock]
+  deriving (Eq)
+
+instance ToJSON StockResponse where
+  toJSON (ComponentBalances items) = toJSON items
+  toJSON (ProductBalances items) = toJSON items
+  toEncoding (ComponentBalances items) = toEncoding items
+  toEncoding (ProductBalances items) = toEncoding items
 
 data StockChange
   = ReceivedParts Quantity Text
