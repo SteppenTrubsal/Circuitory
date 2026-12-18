@@ -1,7 +1,8 @@
 module Core.Auth.Type.Role
   ( KnownRole(..)
-  , RoleCode(..), roleCode, fromCodeRole
+  , Role(..)
   ) where
 
 import           Core.Auth.Type.Role.Class
-import           Core.Auth.Type.Role.Code
+
+import           Protocol.Code             (Role (..))

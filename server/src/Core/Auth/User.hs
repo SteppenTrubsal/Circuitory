@@ -19,6 +19,8 @@ import qualified Db.Types.Roles     as R
 
 import           Monad
 
+import           Protocol.Code      (parseCode)
+
 
 loadUser :: HasApp env => Id Employee -> App env (Maybe User)
 loadUser employe = do
@@ -29,7 +31,7 @@ loadUser employe = do
       User
         { userId   = E.id worker
         , fullName = E.full_name worker
-        , roles    = S.fromList (mapMaybe (fromCodeRole . R.code) granted)
+        , roles    = S.fromList (mapMaybe (parseCode . R.code) granted)
         }
 
 requireSessionUser :: HasApp env => SessionId -> App env User

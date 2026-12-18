@@ -3,13 +3,14 @@ module Core.Auth.Type
   , Failure (..)
   , AuthStore (..)
   , newAuthStore
-  , RoleCode (..), roleCode, fromCodeRole
+  , Role (..)
   , KnownRole (..)
   , User (..)
   , Credentials (..), PasswordChange (..), Me (..), toMe
   ) where
 
-import           Core.Auth.Type.JSON
 import           Core.Auth.Type.Role
 import           Core.Auth.Type.Session
 import           Core.Auth.Type.User
+
+import           Protocol.Session       (Credentials (..), Me (..), PasswordChange (..))

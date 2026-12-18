@@ -24,7 +24,7 @@ import           Servant.Server
 -- Конструктор не экспортируется: значение выдаёт только 'grant' после
 -- проверки, поэтому ролевое окружение без неё не собрать.
 type role Grant nominal
-newtype Grant (r :: RoleCode)
+newtype Grant (r :: Role)
   = Grant ()
 
 grant :: forall r. KnownRole r => AppAuth (Grant r)

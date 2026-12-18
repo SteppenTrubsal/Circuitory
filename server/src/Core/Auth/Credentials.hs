@@ -2,6 +2,7 @@
 module Core.Auth.Credentials
   ( checkCredentials
   , replacePassword
+  , passwordDigest
   ) where
 
 import           Control.Exception
@@ -15,6 +16,7 @@ import           Core.Auth.User
 import           Core.Auth.Utilities
 import           Core.Error
 
+import           Data.ByteString (ByteString)
 import           Data.Text                           (Text)
 import qualified Data.Text                           as T
 
@@ -30,14 +32,14 @@ import           Servant.Server.Internal.ServerError
 
 checkCredentials :: HasApp env => Credentials -> App env User
 checkCredentials creds = do
-  let login = T.toLower $ T.strip $ username creds
+  let login = T.toLower $ T.strip $ cUsername creds
 
   allowed <- loginAllowed login
   unless allowed $
     abort (failure (ServerError 429 "Too Many Requests" "" [])
                    "Слишком много попыток входа")
 
-  found <- findLoginUser login (password creds)
+  found <- findLoginUser login (cPassword creds)
   case found of
     Nothing -> registerFailure login >> abort invalidCredentials
     Just u  -> clearFailures login >> pure u
@@ -61,15 +63,20 @@ replacePassword :: HasApp env => Id Employee -> PasswordChange -> App env ()
 replacePassword employe change = do
   account <- db (getAccount employe) >>= maybe (abort unauthorized) pure
 
-  let valid = verifyPassword (oldPassword change)
+  let valid = verifyPassword (pcOldPassword change)
                 (password_salt account)
                 (password_hash account)
   unless valid $ abort (failure err403 "Неверный текущий пароль")
 
-  storeNewPassword employe (newPassword change)
+  storeNewPassword employe (pcNewPassword change)
 
 storeNewPassword :: HasApp env => Id Employee -> Text -> App env ()
 storeNewPassword employe passwordText = do
+  (salt, digest) <- passwordDigest passwordText
+  void $ db (changePassword employe salt digest)
+
+passwordDigest :: Text -> App env (ByteString, ByteString)
+passwordDigest passwordText = do
   when (T.length passwordText < 8) $
     abort (failure err400 "Пароль должен содержать не менее 8 символов")
 
@@ -77,4 +84,4 @@ storeNewPassword employe passwordText = do
   digest <- maybe (abort (failure err500 "Не удалось вычислить хеш пароля")) pure
                   (hashPassword passwordText salt)
 
-  void $ db (changePassword employe salt digest)
+  pure (salt, digest)
